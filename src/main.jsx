@@ -27,6 +27,87 @@ const skills=[
 {name:'Creative tooling',items:'Python · Desktop utilities · UI design',level:'Exploring',icon:Wrench}
 ];
 const services=[{icon:Globe,title:'Websites & landing pages',desc:'Responsive pages with a clear visual identity and useful interactions.'},{icon:Radio,title:'Discord bots & automation',desc:'Community tools, API integrations, alerts, and button-based workflows.'},{icon:Gamepad2,title:'Minecraft projects',desc:'Server experiences, project sites, tooling, and visual branding.'},{icon:Palette,title:'UI concepts & prototypes',desc:'Interface ideas turned into polished, testable prototypes.'}];
+
+function ChristmasExperience(){
+ const [playing,setPlaying]=useState(false);
+ const audioRef=useRef({context:null,timer:null});
+ const stopMusic=async()=>{
+  const audio=audioRef.current;
+  if(audio.timer)clearInterval(audio.timer);
+  audio.timer=null;
+  const context=audio.context;
+  audio.context=null;
+  if(context){try{await context.close()}catch{}}
+  setPlaying(false);
+ };
+ const startMusic=async()=>{
+  const audio=audioRef.current;
+  if(audio.context){await stopMusic();return;}
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  try{
+   const ctx=new Audio();
+   audio.context=ctx;
+   const master=ctx.createGain();
+   master.gain.value=.17;
+   master.connect(ctx.destination);
+   const progression=[
+    {pad:[261.63,329.63,392],bass:130.81,bells:[523.25,659.25,783.99,659.25]},
+    {pad:[220,261.63,329.63],bass:110,bells:[440,523.25,659.25,523.25]},
+    {pad:[174.61,220,261.63],bass:87.31,bells:[349.23,440,523.25,440]},
+    {pad:[196,246.94,293.66],bass:98,bells:[392,493.88,587.33,493.88]}
+   ];
+   let bar=0;
+   const playBar=()=>{
+    if(audio.context!==ctx||ctx.state==="closed")return;
+    const now=ctx.currentTime+.04;
+    const chord=progression[bar%progression.length];
+    chord.pad.forEach((hz,i)=>{
+     const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+     osc.type="sine";osc.frequency.value=hz;filter.type="lowpass";filter.frequency.value=950;
+     gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.035,now+.7);gain.gain.setValueAtTime(.035,now+2.5);gain.gain.exponentialRampToValueAtTime(.0001,now+3.8);
+     osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+3.9);
+    });
+    const bass=ctx.createOscillator(),bassGain=ctx.createGain();
+    bass.type="triangle";bass.frequency.value=chord.bass;
+    bassGain.gain.setValueAtTime(.0001,now);bassGain.gain.linearRampToValueAtTime(.12,now+.12);bassGain.gain.exponentialRampToValueAtTime(.0001,now+3.4);
+    bass.connect(bassGain);bassGain.connect(master);bass.start(now);bass.stop(now+3.5);
+    chord.bells.forEach((hz,i)=>{
+     const at=now+i*.72,osc=ctx.createOscillator(),gain=ctx.createGain();
+     osc.type="triangle";osc.frequency.value=hz;
+     gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(.16,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+1.15);
+     osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+1.2);
+    });
+    bar++;
+   };
+   await ctx.resume();
+   playBar();
+   audio.timer=setInterval(playBar,3900);
+   setPlaying(true);
+  }catch(error){await stopMusic();console.error("Christmas music could not start",error);}
+ };
+ useEffect(()=>()=>{const a=audioRef.current;if(a.timer)clearInterval(a.timer);if(a.context)a.context.close()},[]);
+ return <div className="xmas-page">
+  <div className="xmas-stars" aria-hidden="true"></div>
+  <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{"--x":((i*37)%100)+"%","--delay":(-((i*7)%24))+"s","--duration":(12+(i%9)*2)+"s","--size":(4+(i%4)*2)+"px"}}/>)}</div>
+  <div className="xmas-orbit" aria-hidden="true"><div className="xmas-sleigh">🦌 <span>🦌</span> 🛷</div></div>
+  <header className="xmas-topbar"><a className="xmas-brand" href="/" aria-label="RockLabs home"><span>R.</span> ROCKLABS</a><span className="xmas-edition">HOLIDAY EXPERIENCE · 2026</span></header>
+  <main className="xmas-center">
+   <div className="xmas-copy"><span className="xmas-eyebrow"><i></i> A SEASON OF WONDER</span><h1>Make it a little<br/><em>more magical.</em></h1><p>From our little corner of the internet to yours — wishing you a peaceful Christmas filled with bright ideas, warm moments, and new beginnings.</p>
+    <div className="xmas-buttons"><a className="xmas-enter" href="/">Enter RockLabs <span>↗</span></a><button className="xmas-audio" type="button" onClick={startMusic} aria-pressed={playing}><span className={playing?"xmas-eq active":"xmas-eq"}><i></i><i></i><i></i></span>{playing?"Pause festive music":"Play festive music"}</button></div>
+    <span className="xmas-hint">BEST EXPERIENCED WITH SOUND · MUSIC IS OPTIONAL</span>
+   </div>
+   <div className="xmas-tree-scene" aria-label="A glowing Christmas tree">
+    <div className="xmas-tree-glow"></div><div className="xmas-tree-star">✦</div>
+    <div className="xmas-tree-part part-a"></div><div className="xmas-tree-part part-b"></div><div className="xmas-tree-part part-c"></div><div className="xmas-tree-part part-d"></div>
+    <div className="xmas-tree-lights">{Array.from({length:18},(_,i)=><i key={i} style={{"--i":i}}/>)}</div>
+    <div className="xmas-tree-trunk"></div><div className="xmas-present present-a"></div><div className="xmas-present present-b"></div><div className="xmas-present present-c"></div>
+   </div>
+  </main>
+  <footer className="xmas-footer"><span>ROCKLABS.US</span><span>BUILT WITH A LITTLE CHRISTMAS MAGIC <b>✦</b></span><span>SCROLL LESS · DREAM MORE</span></footer>
+ </div>;
+}
+
 function App(){
  const[scrollProgress,setScrollProgress]=useState(0),[dark,setDark]=useState(true),[active,setActive]=useState('All'),[query,setQuery]=useState(''),[mobile,setMobile]=useState(false),[copied,setCopied]=useState(false),[command,setCommand]=useState(false),[toast,setToast]=useState(''),[selected,setSelected]=useState(null),[onlyFeatured,setOnlyFeatured]=useState(false),[menuQuery,setMenuQuery]=useState(''),[christmasPlaying,setChristmasPlaying]=useState(false);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
@@ -144,4 +225,4 @@ function App(){
  {selected&&<div className="modal-backdrop detail-backdrop" onClick={()=>setSelected(null)}><div className={`detail-modal ${selected.color}`} onClick={e=>e.stopPropagation()}><button className="detail-close icon-btn" onClick={()=>setSelected(null)} aria-label="Close details"><X size={17}/></button><div className="detail-art detail-image-art"><img src={selected.image} alt={`${selected.title} concept artwork`} loading="lazy"/><span className="mono">ROCKLABS / PROJECT FILE · CONCEPT ART</span></div><div className="detail-content"><div className="project-category">{selected.category} · {selected.year}</div><h2>{selected.title}</h2><span className="detail-status"><span className="live-dot"></span>{selected.status}</span><p>{selected.details}</p><div className="tag-row">{selected.tags.map(t=><span key={t}>{t}</span>)}</div><div className="detail-disclaimer"><CircleDot size={14}/> Portfolio project summary. Contact me for details or collaboration.</div><a className="btn btn-primary" href="mailto:help@rocklabs.us?subject=Project%20enquiry">Ask about this project <ArrowUpRight size={15}/></a></div></div></div>}
  {toast&&<div className="toast"><Check size={16}/>{toast}</div>}</div>
 }
-createRoot(document.getElementById('root')).render(<App/>);
+const isChristmasPage=window.location.pathname.replace(/\\/+$/,'')==='/christmas';\ncreateRoot(document.getElementById('root')).render(isChristmasPage?<ChristmasExperience/>:<App/>);
