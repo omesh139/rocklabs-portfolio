@@ -135,3 +135,44 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 @keyframes christmas-blink{50%{opacity:.4;box-shadow:0 0 5px #ff5968}}
 @media(max-width:650px){.christmas-banner{min-height:245px;margin-top:18px;padding:28px 22px}.christmas-tree{position:absolute;right:-30px;bottom:-15px;opacity:.35;transform:scale(.82);transform-origin:bottom right}.christmas-copy{max-width:100%}.christmas-copy p{max-width:340px}.christmas-corner{right:14px;top:13px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.christmas-banner:before,.christmas-light{animation:none}}
+
+ 
+/* Christmas snowfall and festive music controls */
+.snowfall{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;contain:strict;opacity:.72}
+.snowfall span{position:absolute;top:-9vh;left:var(--snow-x);color:rgba(231,247,255,.8);font-size:var(--snow-size);text-shadow:0 0 12px rgba(207,235,255,.35);animation:snowfall-drop var(--snow-speed) linear var(--snow-delay) infinite;will-change:transform}
+.snowfall span:nth-child(1){--snow-x:3%;--snow-size:13px;--snow-speed:13s;--snow-delay:-8s}
+.snowfall span:nth-child(2){--snow-x:8%;--snow-size:9px;--snow-speed:17s;--snow-delay:-3s}
+.snowfall span:nth-child(3){--snow-x:13%;--snow-size:17px;--snow-speed:15s;--snow-delay:-11s}
+.snowfall span:nth-child(4){--snow-x:19%;--snow-size:11px;--snow-speed:19s;--snow-delay:-5s}
+.snowfall span:nth-child(5){--snow-x:24%;--snow-size:8px;--snow-speed:14s;--snow-delay:-13s}
+.snowfall span:nth-child(6){--snow-x:29%;--snow-size:15px;--snow-speed:18s;--snow-delay:-7s}
+.snowfall span:nth-child(7){--snow-x:34%;--snow-size:10px;--snow-speed:16s;--snow-delay:-2s}
+.snowfall span:nth-child(8){--snow-x:39%;--snow-size:18px;--snow-speed:20s;--snow-delay:-15s}
+.snowfall span:nth-child(9){--snow-x:44%;--snow-size:9px;--snow-speed:14s;--snow-delay:-6s}
+.snowfall span:nth-child(10){--snow-x:49%;--snow-size:14px;--snow-speed:18s;--snow-delay:-10s}
+.snowfall span:nth-child(11){--snow-x:54%;--snow-size:8px;--snow-speed:16s;--snow-delay:-4s}
+.snowfall span:nth-child(12){--snow-x:59%;--snow-size:16px;--snow-speed:21s;--snow-delay:-12s}
+.snowfall span:nth-child(13){--snow-x:64%;--snow-size:11px;--snow-speed:15s;--snow-delay:-1s}
+.snowfall span:nth-child(14){--snow-x:69%;--snow-size:18px;--snow-speed:19s;--snow-delay:-9s}
+.snowfall span:nth-child(15){--snow-x:74%;--snow-size:9px;--snow-speed:13s;--snow-delay:-5s}
+.snowfall span:nth-child(16){--snow-x:79%;--snow-size:14px;--snow-speed:17s;--snow-delay:-14s}
+.snowfall span:nth-child(17){--snow-x:84%;--snow-size:8px;--snow-speed:20s;--snow-delay:-7s}
+.snowfall span:nth-child(18){--snow-x:89%;--snow-size:16px;--snow-speed:15s;--snow-delay:-3s}
+.snowfall span:nth-child(19){--snow-x:94%;--snow-size:11px;--snow-speed:18s;--snow-delay:-11s}
+.snowfall span:nth-child(20){--snow-x:98%;--snow-size:14px;--snow-speed:16s;--snow-delay:-6s}
+.snowfall span:nth-child(21){--snow-x:16%;--snow-size:7px;--snow-speed:22s;--snow-delay:-17s}
+.snowfall span:nth-child(22){--snow-x:47%;--snow-size:7px;--snow-speed:23s;--snow-delay:-19s}
+.snowfall span:nth-child(23){--snow-x:72%;--snow-size:7px;--snow-speed:22s;--snow-delay:-16s}
+.snowfall span:nth-child(24){--snow-x:91%;--snow-size:7px;--snow-speed:24s;--snow-delay:-20s}
+@keyframes snowfall-drop{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}8%{opacity:.9}50%{transform:translate3d(24px,52vh,0) rotate(180deg)}92%{opacity:.85}100%{transform:translate3d(-18px,112vh,0) rotate(360deg);opacity:0}}
+.christmas-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.christmas-copy .christmas-actions>a{margin-top:0}
+.christmas-music{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(183,255,90,.27);border-radius:999px;background:rgba(183,255,90,.08);color:#eaffdf;font:600 11px/1.2 inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.christmas-music:hover{background:rgba(183,255,90,.15);border-color:rgba(183,255,90,.55);transform:translateY(-2px)}
+.music-equalizer{height:13px;display:flex;align-items:center;gap:2px}
+.music-equalizer i{display:block;width:2px;height:5px;border-radius:3px;background:#b7ff5a}
+.music-equalizer.playing i{animation:music-bars .65s ease-in-out infinite alternate}
+.music-equalizer.playing i:nth-child(2){animation-delay:-.3s}.music-equalizer.playing i:nth-child(3){animation-delay:-.5s}
+@keyframes music-bars{to{height:13px}}
+@media(max-width:650px){.snowfall{opacity:.55}.christmas-actions{gap:14px}.christmas-music{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}.music-equalizer.playing i{animation:none}.christmas-music{transition:none}}
