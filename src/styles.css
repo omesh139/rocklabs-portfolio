@@ -176,3 +176,55 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 @keyframes music-bars{to{height:13px}}
 @media(max-width:650px){.snowfall{opacity:.55}.christmas-actions{gap:14px}.christmas-music{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}.music-equalizer.playing i{animation:none}.christmas-music{transition:none}}
+
+
+/* RockLabs Christmas welcome page */
+.xmas-page{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 75% 55%,rgba(35,116,70,.24),transparent 36%),radial-gradient(ellipse at 12% 18%,rgba(183,255,90,.08),transparent 35%),linear-gradient(135deg,#07110e 0%,#0a1713 48%,#101018 100%);color:#f4fff4}
+.xmas-page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.xmas-topbar,.xmas-footer{width:min(1280px,calc(100% - 64px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.xmas-topbar{padding:30px 0}
+.xmas-brand{display:flex;align-items:center;gap:10px;color:#efffee;text-decoration:none;font:800 12px/1 monospace;letter-spacing:.16em}
+.xmas-brand span{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(183,255,90,.42);border-radius:11px;color:#b7ff5a;font:bold 19px/1 sans-serif;letter-spacing:-.1em}
+.xmas-edition,.xmas-footer{font:9px/1.5 monospace;letter-spacing:.16em;color:rgba(226,242,226,.47)}
+.xmas-center{width:min(1160px,calc(100% - 64px));flex:1;min-height:650px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;z-index:2;padding:35px 0 70px}
+.xmas-copy{position:relative;z-index:4;max-width:620px}
+.xmas-eyebrow{display:inline-flex;align-items:center;gap:11px;color:#c4d8c5;font:10px/1.4 monospace;letter-spacing:.2em}
+.xmas-eyebrow i{width:7px;height:7px;border-radius:50%;background:#b7ff5a;box-shadow:0 0 15px #b7ff5a;animation:xmas-pulse 2s ease-in-out infinite}
+.xmas-copy h1{font-size:clamp(54px,7.2vw,96px);line-height:.94;letter-spacing:-.085em;margin:27px 0 24px;font-weight:850}
+.xmas-copy h1 em{font-style:normal;color:#b7ff5a;background:linear-gradient(110deg,#b7ff5a,#f1f8c9 65%,#f6c8a1);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.xmas-copy>p{max-width:490px;color:#b9c9bd;font-size:14px;line-height:1.95;margin:0}
+.xmas-buttons{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}
+.xmas-enter,.xmas-audio{height:49px;padding:0 19px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:15px;font:700 12px/1 inherit;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.xmas-enter{background:#b7ff5a;color:#0a160e;border:1px solid #b7ff5a;box-shadow:0 9px 35px rgba(183,255,90,.16)}
+.xmas-enter span{font-size:18px}.xmas-enter:hover,.xmas-audio:hover{transform:translateY(-3px)}
+.xmas-audio{background:rgba(255,255,255,.045);border:1px solid rgba(231,247,232,.2);color:#e7f4e8}
+.xmas-hint{display:block;margin-top:20px;color:rgba(215,234,217,.37);font:8px/1.5 monospace;letter-spacing:.14em}
+.xmas-tree-scene{height:490px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;filter:drop-shadow(0 25px 45px rgba(0,0,0,.28))}
+.xmas-tree-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,90,.16),rgba(183,255,90,.035) 48%,transparent 70%);filter:blur(12px);animation:xmas-glow 4s ease-in-out infinite}
+.xmas-tree-star{position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:5;font-size:45px;color:#fff0ad;text-shadow:0 0 10px #fff2a8,0 0 30px #ffce63,0 0 60px rgba(255,214,100,.65);animation:xmas-star 2.4s ease-in-out infinite}
+.xmas-tree-part{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--green);filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.part-a{--w:67px;--h:120px;--green:#3c9a60;top:83px}.part-b{--w:105px;--h:143px;--green:#26784d;top:142px}.part-c{--w:145px;--h:165px;--green:#1d633f;top:211px}.part-d{--w:178px;--h:155px;--green:#174c35;top:284px}
+.xmas-tree-trunk{position:absolute;bottom:14px;left:calc(50% - 17px);width:34px;height:54px;border-radius:4px;background:linear-gradient(90deg,#704329,#a66b43,#704329);z-index:-1}
+.xmas-tree-lights{position:absolute;inset:90px 0 50px;z-index:4;pointer-events:none}
+.xmas-tree-lights i{position:absolute;left:calc(50% + var(--lx));top:var(--ly);width:9px;height:9px;border-radius:50%;background:var(--bulb);box-shadow:0 0 8px 2px var(--bulb),0 0 18px var(--bulb);animation:xmas-twinkle calc(1.2s + var(--i)*.13s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.19s)}
+.xmas-tree-lights i:nth-child(1){--lx:-26px;--ly:31px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(2){--lx:24px;--ly:59px;--bulb:#ff6679}.xmas-tree-lights i:nth-child(3){--lx:-54px;--ly:92px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(4){--lx:57px;--ly:119px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(5){--lx:-83px;--ly:147px;--bulb:#ff6679}.xmas-tree-lights i:nth-child(6){--lx:84px;--ly:177px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(7){--lx:-113px;--ly:211px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(8){--lx:112px;--ly:239px;--bulb:#ff6679}.xmas-tree-lights i:nth-child(9){--lx:-142px;--ly:269px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(10){--lx:142px;--ly:293px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(11){--lx:-25px;--ly:111px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(12){--lx:35px;--ly:155px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(13){--lx:-65px;--ly:202px;--bulb:#ff6679}.xmas-tree-lights i:nth-child(14){--lx:74px;--ly:226px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(15){--lx:-101px;--ly:260px;--bulb:#ffe28a}.xmas-tree-lights i:nth-child(16){--lx:105px;--ly:278px;--bulb:#ff6679}.xmas-tree-lights i:nth-child(17){--lx:-7px;--ly:250px;--bulb:#a6d9ff}.xmas-tree-lights i:nth-child(18){--lx:8px;--ly:185px;--bulb:#ffe28a}
+.xmas-present{position:absolute;bottom:13px;width:54px;height:43px;border-radius:4px;background:#b33e50;z-index:3;box-shadow:0 9px 18px rgba(0,0,0,.25)}.xmas-present:before{content:"";position:absolute;left:22px;top:0;width:9px;height:100%;background:#f6d77c}.xmas-present:after{content:"";position:absolute;left:15px;top:-9px;width:22px;height:9px;border:3px solid #f6d77c;border-radius:50% 50% 0 50%}
+.present-a{left:calc(50% - 120px);background:#b33e50}.present-b{right:calc(50% - 150px);bottom:22px;background:#b7ff5a;transform:scale(.85)}.present-c{left:calc(50% + 75px);bottom:8px;background:#315f9a;transform:scale(.72)}
+.xmas-orbit{position:absolute;inset:8% 3% 14%;pointer-events:none;z-index:3}
+.xmas-sleigh{position:absolute;top:0;left:0;white-space:nowrap;font-size:clamp(22px,3vw,36px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));offset-path:ellipse(46% 42% at 50% 50%);offset-rotate:0deg;animation:xmas-reindeer-loop 28s linear infinite}
+.xmas-sleigh span{display:inline-block;transform:scaleX(-1);margin:0 -5px}
+.xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.xmas-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:rgba(236,248,255,.8);box-shadow:0 0 10px rgba(224,242,255,.4);animation:xmas-fall var(--duration) linear var(--delay) infinite}
+.xmas-footer{padding:20px 0 28px;border-top:1px solid rgba(224,245,225,.09)}
+.xmas-footer b{color:#b7ff5a;margin-left:7px}
+.xmas-eq{display:flex;align-items:center;gap:3px;height:13px}.xmas-eq i{width:3px;height:5px;background:#b7ff5a;border-radius:3px}.xmas-eq.active i{animation:xmas-bars .65s ease-in-out infinite alternate}.xmas-eq.active i:nth-child(2){animation-delay:-.3s}.xmas-eq.active i:nth-child(3){animation-delay:-.5s}
+@keyframes xmas-fall{to{transform:translate3d(25px,110vh,0);opacity:.1}}
+@keyframes xmas-reindeer-loop{to{offset-distance:100%}}
+@keyframes xmas-twinkle{from{opacity:.45;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+@keyframes xmas-pulse{50%{opacity:.45;box-shadow:0 0 5px #b7ff5a}}
+@keyframes xmas-glow{50%{transform:scale(1.13);opacity:.7}}
+@keyframes xmas-star{50%{filter:brightness(1.4);transform:translateX(-50%) scale(1.12)}}
+@keyframes xmas-bars{to{height:13px}}
+@media(max-width:800px){.xmas-center{grid-template-columns:1fr;gap:0;padding:45px 0 20px;min-height:0}.xmas-copy{text-align:center;margin:0 auto}.xmas-copy>p{margin:0 auto}.xmas-buttons{justify-content:center}.xmas-tree-scene{height:390px;margin-top:-4px;transform:scale(.9)}.xmas-tree-star{top:6px}.xmas-orbit{inset:12% 1% 18%}.xmas-footer{font-size:8px}}
+@media(max-width:520px){.xmas-topbar,.xmas-footer{width:calc(100% - 36px)}.xmas-center{width:calc(100% - 36px);padding-top:35px}.xmas-edition{font-size:7px}.xmas-copy h1{font-size:clamp(48px,13vw,68px)}.xmas-copy>p{font-size:12px}.xmas-buttons{gap:9px}.xmas-enter,.xmas-audio{height:45px;padding:0 14px;font-size:10px}.xmas-tree-scene{height:340px;transform:scale(.76);transform-origin:top center;margin-bottom:-70px}.xmas-footer span:last-child{display:none}.xmas-sleigh{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.xmas-page *{animation:none!important;scroll-behavior:auto!important}.xmas-snow{display:none}}
