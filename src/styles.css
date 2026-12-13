@@ -81,3 +81,27 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 .lab-card-icon{width:48px;height:48px;margin:29px 0 17px;display:grid;place-items:center;border:1px solid rgba(183,255,90,.2);border-radius:15px;color:#b7ff5a;background:rgba(183,255,90,.055)}.lab-card h3{font-size:21px;letter-spacing:-.05em;margin:0 0 10px}.lab-card p{min-height:55px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 17px}.lab-tags{display:flex;gap:7px;flex-wrap:wrap}.lab-tags span{font-size:9px;padding:6px 8px;border:1px solid rgba(183,255,90,.13);border-radius:7px;color:var(--muted)}.lab-card>a{position:relative;z-index:1;margin-top:22px;display:inline-flex;align-items:center;gap:8px;color:#b7ff5a;text-decoration:none;font-size:11px;font-weight:650}.lab-card>a:hover{gap:12px}.lab-foot{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:25px;padding-top:17px;border-top:1px solid rgba(183,255,90,.12);color:var(--muted);font-size:9px;letter-spacing:.1em}.lab-foot a{display:inline-flex;align-items:center;gap:8px;color:#b7ff5a;text-decoration:none;letter-spacing:0;font-size:11px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr 1fr}.lab-card:last-child{grid-column:span 2}}
 @media(max-width:600px){.lab-section{padding:72px 0}.lab-grid{grid-template-columns:1fr}.lab-card:last-child{grid-column:auto}.lab-card{min-height:0;padding:21px}.lab-card p{min-height:0}.lab-foot{align-items:flex-start;flex-direction:column}}
+
+/* WMV Media Unit Bell System feature spotlight */
+.bell-spotlight-section{position:relative;padding:100px 0 108px;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(183,255,90,.07),transparent 48%),linear-gradient(180deg,rgba(183,255,90,.018),transparent)}
+.bell-spotlight{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(35px,6vw,82px);align-items:center}
+.bell-spotlight-visual{position:relative;min-height:440px;overflow:hidden;border:1px solid rgba(183,255,90,.24);border-radius:24px;background:#090e0b;box-shadow:0 28px 85px rgba(0,0,0,.3)}
+.bell-spotlight-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.43;filter:saturate(.7) contrast(1.15)}
+.bell-visual-shade{position:absolute;inset:0;background:linear-gradient(145deg,rgba(4,12,8,.48),rgba(3,7,8,.83)),radial-gradient(circle at 50% 50%,rgba(183,255,90,.16),transparent 48%)}
+.bell-visual-top,.bell-visual-bottom{position:absolute;left:23px;right:23px;display:flex;justify-content:space-between;gap:12px;color:rgba(232,244,225,.7);font-size:9px;letter-spacing:.13em;z-index:1}
+.bell-visual-top{top:22px}.bell-visual-bottom{bottom:22px}
+.bell-visual-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f1ffe8;z-index:1}
+.bell-orbit{width:112px;height:112px;border:1px solid rgba(183,255,90,.5);border-radius:32px;display:grid;place-items:center;color:#b7ff5a;background:rgba(183,255,90,.08);box-shadow:0 0 70px rgba(183,255,90,.14),inset 0 0 35px rgba(183,255,90,.08);transform:rotate(-8deg);margin-bottom:25px}
+.bell-orbit svg{transform:rotate(8deg);filter:drop-shadow(0 0 15px rgba(183,255,90,.5))}
+.bell-visual-center strong{font-size:clamp(23px,3vw,34px);letter-spacing:.13em;font-weight:800}.bell-visual-center>span{margin-top:10px;color:#b7ff5a;font-size:10px;letter-spacing:.2em}
+.bell-spotlight-copy h2{font-size:clamp(38px,4.5vw,59px);line-height:1.02;letter-spacing:-.075em;margin:22px 0}
+.bell-spotlight-copy>p{max-width:570px;color:var(--muted);font-size:13px;line-height:1.9}
+.bell-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin:30px 0}
+.bell-feature-grid>div{display:flex;gap:12px;align-items:flex-start;color:#b7ff5a}
+.bell-feature-grid>div>span{display:flex;flex-direction:column;gap:5px}
+.bell-feature-grid strong{font-size:12px;color:var(--text);font-weight:700}
+.bell-feature-grid small{font-size:10px;line-height:1.65;color:var(--muted)}
+.bell-spotlight-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bell-spotlight-actions>.mono{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+@media(max-width:850px){.bell-spotlight{grid-template-columns:1fr}.bell-spotlight-visual{min-height:370px}.bell-spotlight-copy{max-width:680px}}
+@media(max-width:560px){.bell-spotlight-section{padding:70px 0}.bell-spotlight-visual{min-height:310px;border-radius:18px}.bell-visual-top,.bell-visual-bottom{left:15px;right:15px;font-size:8px}.bell-feature-grid{grid-template-columns:1fr;gap:15px}.bell-spotlight-actions{align-items:flex-start;flex-direction:column}}
