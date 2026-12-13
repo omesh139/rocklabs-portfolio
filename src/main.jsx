@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import{ArrowDownRight,ArrowUpRight,Mail,Menu,X,Sun,Moon,Search,Copy,Check,ExternalLink,Code2,Cpu,Gamepad2,Globe,Layers,Terminal,Sparkles,Send,ChevronRight,Command,Zap,Download,Radio,Wrench,Heart,CircleDot,Filter,Clock,MapPin,MessageCircle,FileText,ShieldCheck,Palette,Workflow,ArrowRight,CheckCircle2,Star,MousePointer2,Braces,Boxes,Music,BookOpen,AtSign,Clipboard,Share2,Eye,RotateCcw}from'lucide-react';
 import './styles.css';
@@ -28,8 +28,53 @@ const skills=[
 ];
 const services=[{icon:Globe,title:'Websites & landing pages',desc:'Responsive pages with a clear visual identity and useful interactions.'},{icon:Radio,title:'Discord bots & automation',desc:'Community tools, API integrations, alerts, and button-based workflows.'},{icon:Gamepad2,title:'Minecraft projects',desc:'Server experiences, project sites, tooling, and visual branding.'},{icon:Palette,title:'UI concepts & prototypes',desc:'Interface ideas turned into polished, testable prototypes.'}];
 function App(){
- const[scrollProgress,setScrollProgress]=useState(0),[dark,setDark]=useState(true),[active,setActive]=useState('All'),[query,setQuery]=useState(''),[mobile,setMobile]=useState(false),[copied,setCopied]=useState(false),[command,setCommand]=useState(false),[toast,setToast]=useState(''),[selected,setSelected]=useState(null),[onlyFeatured,setOnlyFeatured]=useState(false),[menuQuery,setMenuQuery]=useState('');
+ const[scrollProgress,setScrollProgress]=useState(0),[dark,setDark]=useState(true),[active,setActive]=useState('All'),[query,setQuery]=useState(''),[mobile,setMobile]=useState(false),[copied,setCopied]=useState(false),[command,setCommand]=useState(false),[toast,setToast]=useState(''),[selected,setSelected]=useState(null),[onlyFeatured,setOnlyFeatured]=useState(false),[menuQuery,setMenuQuery]=useState(''),[christmasPlaying,setChristmasPlaying]=useState(false);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
+ const christmasAudio=useRef({context:null,timer:null});
+ const toggleChristmasMusic=async()=>{
+  const audio=christmasAudio.current;
+  if(audio.context){
+   if(audio.timer)clearInterval(audio.timer);
+   audio.timer=null;
+   await audio.context.close();
+   audio.context=null;
+   setChristmasPlaying(false);
+   return;
+  }
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){notify('Audio is not supported in this browser');return;}
+  const context=new AudioContextClass();
+  await context.resume();
+  audio.context=context;
+  const melody=[
+   [659.25,.32],[659.25,.32],[659.25,.64],[659.25,.32],[659.25,.32],[659.25,.64],
+   [659.25,.32],[783.99,.32],[523.25,.42],[587.33,.2],[659.25,.8],
+   [698.46,.32],[698.46,.32],[698.46,.32],[698.46,.32],[698.46,.32],[659.25,.32],[659.25,.32],[659.25,.2],[659.25,.2],[587.33,.32],[587.33,.32],[659.25,.32],[587.33,.64],[783.99,.64]
+  ];
+  const beat=.24;
+  const playPhrase=()=>{
+   if(!audio.context)return;
+   let cursor=context.currentTime+.06;
+   melody.forEach(([frequency,duration])=>{
+    const oscillator=context.createOscillator();
+    const gain=context.createGain();
+    oscillator.type='sine';
+    oscillator.frequency.value=frequency;
+    gain.gain.setValueAtTime(.0001,cursor);
+    gain.gain.exponentialRampToValueAtTime(.075,cursor+.025);
+    gain.gain.setValueAtTime(.075,cursor+duration*beat*.72);
+    gain.gain.exponentialRampToValueAtTime(.0001,cursor+duration*beat);
+    oscillator.connect(gain);gain.connect(context.destination);
+    oscillator.start(cursor);oscillator.stop(cursor+duration*beat+.02);
+    cursor+=duration*beat;
+   });
+  };
+  playPhrase();
+  audio.timer=setInterval(playPhrase,Math.ceil(melody.reduce((sum,n)=>sum+n[1],0)*beat*1000));
+  setChristmasPlaying(true);
+ };
+ useEffect(()=>()=>{const audio=christmasAudio.current;if(audio.timer)clearInterval(audio.timer);if(audio.context)audio.context.close()},[]);
+
  useEffect(()=>{let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setScrollProgress(max>0?window.scrollY/max*100:0)})};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);
  useEffect(()=>{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.section-head,.service-card,.project-card,.skill-row,.timeline-item').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[active,query,onlyFeatured]);
 
@@ -43,13 +88,15 @@ function App(){
  return <div className="app"><div className="scroll-progress" style={{width:`${scrollProgress}%`}} aria-hidden="true"></div><div className="noise"></div>
  <header className="nav-wrap"><nav className="nav container"><a className="brand" href="#home"><span className="brand-mark">R<span>.</span></span><span>rocklabs<span className="brand-domain">.us</span></span></a><div className={`nav-links ${mobile?'open':''}`}><a href="#work" onClick={()=>setMobile(false)}>Work</a><a href="#lab" onClick={()=>setMobile(false)}>Lab</a><a href="#services" onClick={()=>setMobile(false)}>What I do</a><a href="#about" onClick={()=>setMobile(false)}>About</a><a href="#stack" onClick={()=>setMobile(false)}>Toolkit</a><a href="#contact" onClick={()=>setMobile(false)}>Contact</a></div><div className="nav-actions"><button className="icon-btn command-btn" onClick={()=>setCommand(true)} aria-label="Open quick navigation"><Search size={16}/><span>⌘ K</span></button><button className="icon-btn" onClick={()=>setDark(!dark)} aria-label="Toggle theme">{dark?<Sun size={17}/>:<Moon size={17}/>}</button><button className="icon-btn share-btn" onClick={share} aria-label="Share portfolio"><Share2 size={16}/></button><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15}/></a><button className="icon-btn mobile-toggle" onClick={()=>setMobile(!mobile)} aria-label="Toggle navigation">{mobile?<X/>:<Menu/>}</button></div></nav></header>
  <main id="main-content">
+ <div className="snowfall" aria-hidden="true"><span>❄</span><span>✦</span><span>❅</span><span>❄</span><span>✧</span><span>❅</span><span>❄</span><span>✦</span><span>❅</span><span>❄</span><span>✧</span><span>❅</span><span>❄</span><span>✦</span><span>❅</span><span>❄</span><span>✧</span><span>❅</span><span>❄</span><span>✦</span><span>❅</span><span>❄</span><span>✧</span><span>❅</span></div>
  <section className="christmas-banner container" aria-label="Christmas at RockLabs">
   <div className="christmas-snow" aria-hidden="true">✦　❄　✧　❄　✦</div>
   <div className="christmas-copy">
    <span className="christmas-kicker"><span className="christmas-light"></span> SEASONAL TRANSMISSION / DECEMBER 2026</span>
    <h2>A little <span>Christmas</span> magic.</h2>
    <p>Sending warm holiday wishes from the RockLabs workshop. New ideas are on the way — see you in the next build.</p>
-   <a href="#work">Explore the projects <ArrowUpRight size={15}/></a>
+
+   <div className="christmas-actions"><a href="#work">Explore the projects <ArrowUpRight size={15}/></a><button type="button" className="christmas-music" onClick={toggleChristmasMusic} aria-pressed={christmasPlaying}><span className={christmasPlaying?'music-equalizer playing':'music-equalizer'}><i></i><i></i><i></i></span>{christmasPlaying?'Pause Jingle Bells':'Play Jingle Bells'}</button></div>
   </div>
   <div className="christmas-tree" aria-hidden="true"><span className="tree-star">✦</span><span className="tree-layer tree-one"></span><span className="tree-layer tree-two"></span><span className="tree-layer tree-three"></span><span className="tree-trunk"></span><span className="tree-gift gift-one"></span><span className="tree-gift gift-two"></span></div>
   <span className="christmas-corner mono">ROCKLABS / HOLIDAY EDITION</span>
