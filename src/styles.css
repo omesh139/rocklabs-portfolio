@@ -167,7 +167,7 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 @keyframes snowfall-drop{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}8%{opacity:.9}50%{transform:translate3d(24px,52vh,0) rotate(180deg)}92%{opacity:.85}100%{transform:translate3d(-18px,112vh,0) rotate(360deg);opacity:0}}
 .christmas-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
 .christmas-copy .christmas-actions>a{margin-top:0}
-.christmas-music{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(183,255,90,.27);border-radius:999px;background:rgba(183,255,90,.08);color:#eaffdf;font:600 11px/1.2 inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.christmas-music{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(183,255,90,.27);border-radius:999px;background:rgba(183,255,90,.08);color:#eaffdf;font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .christmas-music:hover{background:rgba(183,255,90,.15);border-color:rgba(183,255,90,.55);transform:translateY(-2px)}
 .music-equalizer{height:13px;display:flex;align-items:center;gap:2px}
 .music-equalizer i{display:block;width:2px;height:5px;border-radius:3px;background:#b7ff5a}
