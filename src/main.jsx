@@ -91,10 +91,10 @@ function ChristmasExperience(){
   <div className="xmas-stars" aria-hidden="true"></div>
   <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{"--x":((i*37)%100)+"%","--delay":(-((i*7)%24))+"s","--duration":(12+(i%9)*2)+"s","--size":(4+(i%4)*2)+"px"}}/>)}</div>
   <div className="xmas-orbit" aria-hidden="true"><div className="xmas-sleigh">🦌 <span>🦌</span> 🛷</div></div>
-  <header className="xmas-topbar"><a className="xmas-brand" href="/" aria-label="RockLabs home"><span>R.</span> ROCKLABS</a><span className="xmas-edition">HOLIDAY EXPERIENCE · 2026</span></header>
+  <header className="xmas-topbar"><a className="xmas-brand" href="/home" aria-label="RockLabs home"><span>R.</span> ROCKLABS</a><span className="xmas-edition">HOLIDAY EXPERIENCE · 2026</span></header>
   <main className="xmas-center">
    <div className="xmas-copy"><span className="xmas-eyebrow"><i></i> A SEASON OF WONDER</span><h1>Make it a little<br/><em>more magical.</em></h1><p>From our little corner of the internet to yours — wishing you a peaceful Christmas filled with bright ideas, warm moments, and new beginnings.</p>
-    <div className="xmas-buttons"><a className="xmas-enter" href="/">Enter RockLabs <span>↗</span></a><button className="xmas-audio" type="button" onClick={startMusic} aria-pressed={playing}><span className={playing?"xmas-eq active":"xmas-eq"}><i></i><i></i><i></i></span>{playing?"Pause festive music":"Play festive music"}</button></div>
+    <div className="xmas-buttons"><a className="xmas-enter" href="/home">Enter RockLabs <span>↗</span></a><button className="xmas-audio" type="button" onClick={startMusic} aria-pressed={playing}><span className={playing?"xmas-eq active":"xmas-eq"}><i></i><i></i><i></i></span>{playing?"Pause festive music":"Play festive music"}</button></div>
     <span className="xmas-hint">BEST EXPERIENCED WITH SOUND · MUSIC IS OPTIONAL</span>
    </div>
    <div className="xmas-tree-scene" aria-label="A glowing Christmas tree">
@@ -225,5 +225,6 @@ function App(){
  {selected&&<div className="modal-backdrop detail-backdrop" onClick={()=>setSelected(null)}><div className={`detail-modal ${selected.color}`} onClick={e=>e.stopPropagation()}><button className="detail-close icon-btn" onClick={()=>setSelected(null)} aria-label="Close details"><X size={17}/></button><div className="detail-art detail-image-art"><img src={selected.image} alt={`${selected.title} concept artwork`} loading="lazy"/><span className="mono">ROCKLABS / PROJECT FILE · CONCEPT ART</span></div><div className="detail-content"><div className="project-category">{selected.category} · {selected.year}</div><h2>{selected.title}</h2><span className="detail-status"><span className="live-dot"></span>{selected.status}</span><p>{selected.details}</p><div className="tag-row">{selected.tags.map(t=><span key={t}>{t}</span>)}</div><div className="detail-disclaimer"><CircleDot size={14}/> Portfolio project summary. Contact me for details or collaboration.</div><a className="btn btn-primary" href="mailto:help@rocklabs.us?subject=Project%20enquiry">Ask about this project <ArrowUpRight size={15}/></a></div></div></div>}
  {toast&&<div className="toast"><Check size={16}/>{toast}</div>}</div>
 }
-const isChristmasPage=window.location.pathname.replace(/\/+$/,'')==='/christmas';
+const currentPath=window.location.pathname.replace(/\/+$/,'')||'/';
+const isChristmasPage=currentPath==='/'||currentPath==='/christmas';
 createRoot(document.getElementById('root')).render(isChristmasPage?<ChristmasExperience/>:<App/>);
