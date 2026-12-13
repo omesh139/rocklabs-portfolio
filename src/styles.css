@@ -105,3 +105,33 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 .bell-spotlight-actions>.mono{font-size:9px;letter-spacing:.1em;color:var(--muted)}
 @media(max-width:850px){.bell-spotlight{grid-template-columns:1fr}.bell-spotlight-visual{min-height:370px}.bell-spotlight-copy{max-width:680px}}
 @media(max-width:560px){.bell-spotlight-section{padding:70px 0}.bell-spotlight-visual{min-height:310px;border-radius:18px}.bell-visual-top,.bell-visual-bottom{left:15px;right:15px;font-size:8px}.bell-feature-grid{grid-template-columns:1fr;gap:15px}.bell-spotlight-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* RockLabs Christmas 2026 seasonal edition */
+.christmas-banner{position:relative;isolation:isolate;min-height:270px;margin-top:30px;margin-bottom:18px;padding:34px clamp(22px,5vw,58px);display:flex;align-items:center;justify-content:space-between;overflow:hidden;border:1px solid rgba(183,255,90,.22);border-radius:24px;background:radial-gradient(ellipse at 78% 50%,rgba(183,255,90,.13),transparent 38%),radial-gradient(ellipse at 92% 15%,rgba(255,65,85,.13),transparent 35%),linear-gradient(120deg,#101a17,#101219 65%,#171015);box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.christmas-banner:before,.christmas-banner:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.christmas-banner:before{opacity:.32;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.5px),radial-gradient(circle,rgba(183,255,90,.8) 1px,transparent 1.5px);background-size:54px 54px,83px 83px;background-position:0 0,22px 30px;animation:christmas-drift 18s linear infinite}
+.christmas-banner:after{border:1px solid rgba(255,255,255,.035);border-radius:inherit;inset:8px}
+.christmas-copy{position:relative;z-index:2;max-width:590px}
+.christmas-kicker{display:flex;align-items:center;gap:10px;font:9px/1.5 monospace;letter-spacing:.17em;color:#c7d8c6}
+.christmas-light{width:7px;height:7px;border-radius:50%;background:#ff5968;box-shadow:0 0 13px #ff5968;animation:christmas-blink 2s ease-in-out infinite}
+.christmas-copy h2{margin:16px 0 10px;font-size:clamp(34px,5vw,55px);line-height:1;letter-spacing:-.075em;color:#f4fff2}
+.christmas-copy h2 span{color:#b7ff5a;background:linear-gradient(100deg,#b7ff5a,#f2ffd9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.christmas-copy p{max-width:490px;margin:0;color:#b7c3b9;font-size:12px;line-height:1.9}
+.christmas-copy>a{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:#b7ff5a;text-decoration:none;font-size:11px;font-weight:700}
+.christmas-copy>a:hover{gap:14px}
+.christmas-tree{position:relative;width:190px;height:205px;margin-right:clamp(10px,5vw,65px);flex:none;filter:drop-shadow(0 0 28px rgba(183,255,90,.12))}
+.tree-star{position:absolute;top:0;left:50%;transform:translateX(-50%);color:#fff0a6;font-size:25px;text-shadow:0 0 20px #ffe58a;z-index:3}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:65px solid transparent;border-right:65px solid transparent;border-bottom:82px solid #26764c;filter:drop-shadow(0 7px 8px rgba(0,0,0,.2))}
+.tree-one{top:31px;border-left-width:48px;border-right-width:48px;border-bottom-width:64px;border-bottom-color:#39885a}
+.tree-two{top:67px;border-left-width:68px;border-right-width:68px;border-bottom-width:79px;border-bottom-color:#26764c}
+.tree-three{top:108px;border-left-width:88px;border-right-width:88px;border-bottom-width:88px;border-bottom-color:#1d5c40}
+.tree-trunk{position:absolute;left:calc(50% - 10px);bottom:0;width:20px;height:30px;background:#8b5a35;border-radius:2px}
+.tree-gift{position:absolute;bottom:5px;width:31px;height:24px;border:1px solid rgba(255,255,255,.25);background:#c83d50;border-radius:3px;z-index:2}
+.tree-gift:after{content:"";position:absolute;left:13px;top:0;width:4px;height:100%;background:#f4d67b}
+.gift-one{left:8px}.gift-two{right:5px;bottom:8px;background:#b7ff5a}
+.christmas-corner{position:absolute;right:20px;top:19px;color:rgba(220,240,220,.43);font-size:8px;letter-spacing:.13em}
+@keyframes christmas-drift{to{background-position:0 54px,22px 113px}}
+@keyframes christmas-blink{50%{opacity:.4;box-shadow:0 0 5px #ff5968}}
+@media(max-width:650px){.christmas-banner{min-height:245px;margin-top:18px;padding:28px 22px}.christmas-tree{position:absolute;right:-30px;bottom:-15px;opacity:.35;transform:scale(.82);transform-origin:bottom right}.christmas-copy{max-width:100%}.christmas-copy p{max-width:340px}.christmas-corner{right:14px;top:13px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.christmas-banner:before,.christmas-light{animation:none}}
