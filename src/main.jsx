@@ -36,42 +36,65 @@ function App(){
   if(audio.context){
    if(audio.timer)clearInterval(audio.timer);
    audio.timer=null;
-   await audio.context.close();
+   const oldContext=audio.context;
    audio.context=null;
+   try{await oldContext.close()}catch{}
    setChristmasPlaying(false);
    return;
   }
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass){notify('Audio is not supported in this browser');return;}
-  const context=new AudioContextClass();
-  await context.resume();
-  audio.context=context;
-  const melody=[
-   [659.25,.32],[659.25,.32],[659.25,.64],[659.25,.32],[659.25,.32],[659.25,.64],
-   [659.25,.32],[783.99,.32],[523.25,.42],[587.33,.2],[659.25,.8],
-   [698.46,.32],[698.46,.32],[698.46,.32],[698.46,.32],[698.46,.32],[659.25,.32],[659.25,.32],[659.25,.2],[659.25,.2],[587.33,.32],[587.33,.32],[659.25,.32],[587.33,.64],[783.99,.64]
-  ];
-  const beat=.8;
-  const playPhrase=()=>{
-   if(!audio.context)return;
-   let cursor=context.currentTime+.06;
-   melody.forEach(([frequency,duration])=>{
-    const oscillator=context.createOscillator();
-    const gain=context.createGain();
-    oscillator.type='sine';
-    oscillator.frequency.value=frequency;
-    gain.gain.setValueAtTime(.0001,cursor);
-    gain.gain.exponentialRampToValueAtTime(.075,cursor+.025);
-    gain.gain.setValueAtTime(.075,cursor+duration*beat*.72);
-    gain.gain.exponentialRampToValueAtTime(.0001,cursor+duration*beat);
-    oscillator.connect(gain);gain.connect(context.destination);
-    oscillator.start(cursor);oscillator.stop(cursor+duration*beat+.02);
-    cursor+=duration*beat;
-   });
-  };
-  playPhrase();
-  audio.timer=setInterval(playPhrase,Math.ceil(melody.reduce((sum,n)=>sum+n[1],0)*beat*1000));
-  setChristmasPlaying(true);
+  if(!AudioContextClass){notify('This browser does not support web audio');return;}
+  try{
+   const context=new AudioContextClass();
+   audio.context=context;
+   const master=context.createGain();
+   master.gain.value=.32;
+   master.connect(context.destination);
+   const melody=[
+    [659.25,1],[659.25,1],[659.25,2],
+    [659.25,1],[659.25,1],[659.25,2],
+    [659.25,1],[783.99,1],[523.25,1.5],[587.33,.5],[659.25,4],
+    [698.46,1],[698.46,1],[698.46,1],[698.46,1],
+    [698.46,1],[659.25,1],[659.25,1],[659.25,.5],[659.25,.5],
+    [587.33,1],[587.33,1],[659.25,1],[587.33,2],[783.99,2]
+   ];
+   const beat=.36;
+   const playPhrase=()=>{
+    if(audio.context!==context||context.state==='closed')return;
+    const startAt=context.currentTime+.08;
+    let cursor=startAt;
+    melody.forEach(([frequency,duration])=>{
+     const oscillator=context.createOscillator();
+     const envelope=context.createGain();
+     oscillator.type='triangle';
+     oscillator.frequency.setValueAtTime(frequency,cursor);
+     envelope.gain.setValueAtTime(.0001,cursor);
+     envelope.gain.linearRampToValueAtTime(.72,cursor+.025);
+     envelope.gain.setValueAtTime(.72,cursor+duration*beat*.72);
+     envelope.gain.linearRampToValueAtTime(.0001,cursor+duration*beat);
+     oscillator.connect(envelope);
+     envelope.connect(master);
+     oscillator.start(cursor);
+     oscillator.stop(cursor+duration*beat+.03);
+     cursor+=duration*beat;
+    });
+   };
+   const resumePromise=context.resume();
+   playPhrase();
+   const phraseLength=melody.reduce((total,note)=>total+note[1],0)*beat;
+   audio.timer=setInterval(playPhrase,Math.ceil(phraseLength*1000)+120);
+   await resumePromise;
+   setChristmasPlaying(true);
+  }catch(error){
+   const failed=audio.context;
+   audio.context=null;
+   if(audio.timer)clearInterval(audio.timer);
+   audio.timer=null;
+   try{await failed?.close()}catch{}
+   setChristmasPlaying(false);
+   notify('Could not start music. Check your browser audio settings.');
+   console.error('Christmas music playback failed:',error);
+  }
  };
  useEffect(()=>()=>{const audio=christmasAudio.current;if(audio.timer)clearInterval(audio.timer);if(audio.context)audio.context.close()},[]);
 
