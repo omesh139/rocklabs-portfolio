@@ -49,44 +49,82 @@ function ChristmasExperience(){
    const ctx=new Audio();
    audio.context=ctx;
    const master=ctx.createGain();
-   master.gain.value=.17;
+   master.gain.value=.22;
    master.connect(ctx.destination);
-   const progression=[
-    {pad:[261.63,329.63,392],bass:130.81,bells:[523.25,659.25,783.99,659.25]},
-    {pad:[220,261.63,329.63],bass:110,bells:[440,523.25,659.25,523.25]},
-    {pad:[174.61,220,261.63],bass:87.31,bells:[349.23,440,523.25,440]},
-    {pad:[196,246.94,293.66],bass:98,bells:[392,493.88,587.33,493.88]}
+   const chords=[
+    {notes:[261.63,329.63,392,493.88],bass:130.81,melody:[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33]},
+    {notes:[220,261.63,329.63,392],bass:110,melody:[587.33,659.25,783.99,880,783.99,659.25,587.33,523.25]},
+    {notes:[174.61,220,261.63,349.23],bass:87.31,melody:[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]},
+    {notes:[196,246.94,293.66,392],bass:98,melody:[587.33,659.25,783.99,659.25,587.33,523.25,493.88,523.25]}
    ];
    let bar=0;
+   const tone=(frequency,when,duration,volume,type="sine",attack=.08)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(frequency,when);
+    gain.gain.setValueAtTime(.0001,when);
+    gain.gain.exponentialRampToValueAtTime(volume,when+attack);
+    gain.gain.setTargetAtTime(.0001,when+duration*.68,Math.max(.06,duration*.12));
+    osc.connect(gain);gain.connect(master);
+    osc.start(when);osc.stop(when+duration+.15);
+   };
    const playBar=()=>{
     if(audio.context!==ctx||ctx.state==="closed")return;
-    const now=ctx.currentTime+.04;
-    const chord=progression[bar%progression.length];
-    chord.pad.forEach((hz,i)=>{
-     const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
-     osc.type="sine";osc.frequency.value=hz;filter.type="lowpass";filter.frequency.value=950;
-     gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.035,now+.7);gain.gain.setValueAtTime(.035,now+2.5);gain.gain.exponentialRampToValueAtTime(.0001,now+3.8);
-     osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+3.9);
+    const now=ctx.currentTime+.06, chord=chords[bar%chords.length], beat=.48;
+    // A soft, layered chord bed with a gentle piano-like pluck.
+    chord.notes.forEach((hz,i)=>{
+     const pad=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+     pad.type="sine";pad.frequency.value=hz;filter.type="lowpass";filter.frequency.value=1250;
+     gain.gain.setValueAtTime(.0001,now);
+     gain.gain.linearRampToValueAtTime(.025,now+.9);
+     gain.gain.setTargetAtTime(.0001,now+3.25,.32);
+     pad.connect(filter);filter.connect(gain);gain.connect(master);pad.start(now);pad.stop(now+4.1);
+     tone(hz*2,now+i*.035,1.1,.018,"triangle",.012);
     });
-    const bass=ctx.createOscillator(),bassGain=ctx.createGain();
-    bass.type="triangle";bass.frequency.value=chord.bass;
-    bassGain.gain.setValueAtTime(.0001,now);bassGain.gain.linearRampToValueAtTime(.12,now+.12);bassGain.gain.exponentialRampToValueAtTime(.0001,now+3.4);
-    bass.connect(bassGain);bassGain.connect(master);bass.start(now);bass.stop(now+3.5);
-    chord.bells.forEach((hz,i)=>{
-     const at=now+i*.72,osc=ctx.createOscillator(),gain=ctx.createGain();
-     osc.type="triangle";osc.frequency.value=hz;
-     gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(.16,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+1.15);
-     osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+1.2);
+    tone(chord.bass,now,3.6,.105,"triangle",.16);
+    // Flowing bell melody and a quiet answering high note.
+    chord.melody.forEach((hz,i)=>{
+     const at=now+i*beat*.5;
+     tone(hz,at,.72,i%4===0?.105:.075,"sine",.018);
+     if(i===2||i===6)tone(hz*2,at+.08,.48,.025,"triangle",.012);
+    });
+    // Light sparkling arpeggio underneath the melody.
+    [0,2,1,3,2,1,0,2].forEach((note,i)=>{
+     const at=now+i*beat*.5+.22;
+     tone(chord.notes[note]*2,at,.34,.026,"triangle",.012);
     });
     bar++;
    };
    await ctx.resume();
+   if(ctx.state!=="running")throw new Error("Audio playback requires a user gesture");
    playBar();
    audio.timer=setInterval(playBar,3900);
    setPlaying(true);
-  }catch(error){await stopMusic();console.error("Christmas music could not start",error);}
+  }catch(error){
+   const failed=audio.context;
+   audio.context=null;
+   if(audio.timer)clearInterval(audio.timer);
+   audio.timer=null;
+   try{await failed?.close()}catch{}
+   setPlaying(false);
+   console.info("Autoplay may be blocked until the visitor interacts with the page.",error);
+  }
  };
- useEffect(()=>()=>{const a=audioRef.current;if(a.timer)clearInterval(a.timer);if(a.context)a.context.close()},[]);
+ useEffect(()=>{
+  // Try autoplay immediately. If the browser blocks it, retry on the visitor's first interaction.
+  startMusic();
+  const resumeOnInteraction=()=>{
+   if(!audioRef.current.context)startMusic();
+  };
+  window.addEventListener("pointerdown",resumeOnInteraction,{once:true});
+  window.addEventListener("keydown",resumeOnInteraction,{once:true});
+  return()=>{
+   window.removeEventListener("pointerdown",resumeOnInteraction);
+   window.removeEventListener("keydown",resumeOnInteraction);
+   const a=audioRef.current;
+   if(a.timer)clearInterval(a.timer);
+   if(a.context)a.context.close();
+  };
+ },[]);
  return <div className="xmas-page">
   <div className="xmas-stars" aria-hidden="true"></div>
   <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{"--x":((i*37)%100)+"%","--delay":(-((i*7)%24))+"s","--duration":(12+(i%9)*2)+"s","--size":(4+(i%4)*2)+"px"}}/>)}</div>
@@ -94,8 +132,8 @@ function ChristmasExperience(){
   <header className="xmas-topbar"><a className="xmas-brand" href="/home" aria-label="RockLabs home"><span>R.</span> ROCKLABS</a><span className="xmas-edition">HOLIDAY EXPERIENCE · 2026</span></header>
   <main className="xmas-center">
    <div className="xmas-copy"><span className="xmas-eyebrow"><i></i> A SEASON OF WONDER</span><h1>Make it a little<br/><em>more magical.</em></h1><p>From our little corner of the internet to yours — wishing you a peaceful Christmas filled with bright ideas, warm moments, and new beginnings.</p>
-    <div className="xmas-buttons"><a className="xmas-enter" href="/home">Enter RockLabs <span>↗</span></a><button className="xmas-audio" type="button" onClick={startMusic} aria-pressed={playing}><span className={playing?"xmas-eq active":"xmas-eq"}><i></i><i></i><i></i></span>{playing?"Pause festive music":"Play festive music"}</button></div>
-    <span className="xmas-hint">BEST EXPERIENCED WITH SOUND · MUSIC IS OPTIONAL</span>
+    <div className="xmas-buttons"><a className="xmas-enter" href="/home">Enter RockLabs <span>↗</span></a><button className="xmas-audio" type="button" onClick={()=>playing?stopMusic():startMusic()} aria-pressed={playing}><span className={playing?"xmas-eq active":"xmas-eq"}><i></i><i></i><i></i></span>{playing?"Pause festive music":"Play festive music"}</button></div>
+    <span className="xmas-hint">{playing?"NOW PLAYING · ORIGINAL ROCKLABS CHRISTMAS AMBIENCE":"MUSIC STARTS AUTOMATICALLY WHEN YOUR BROWSER ALLOWS IT"}</span>
    </div>
    <div className="xmas-tree-scene" aria-label="A glowing Christmas tree">
     <div className="xmas-tree-glow"></div><div className="xmas-tree-star">✦</div>
@@ -107,7 +145,6 @@ function ChristmasExperience(){
   <footer className="xmas-footer"><span>ROCKLABS.US</span><span>BUILT WITH A LITTLE CHRISTMAS MAGIC <b>✦</b></span><span>SCROLL LESS · DREAM MORE</span></footer>
  </div>;
 }
-
 function App(){
  const[scrollProgress,setScrollProgress]=useState(0),[dark,setDark]=useState(true),[active,setActive]=useState('All'),[query,setQuery]=useState(''),[mobile,setMobile]=useState(false),[copied,setCopied]=useState(false),[command,setCommand]=useState(false),[toast,setToast]=useState(''),[selected,setSelected]=useState(null),[onlyFeatured,setOnlyFeatured]=useState(false),[menuQuery,setMenuQuery]=useState(''),[christmasPlaying,setChristmasPlaying]=useState(false);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
