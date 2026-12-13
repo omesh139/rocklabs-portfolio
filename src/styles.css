@@ -228,3 +228,15 @@ h1{font-size:clamp(58px,7.2vw,98px);line-height:.91;letter-spacing:-.09em;text-w
 @media(max-width:800px){.xmas-center{grid-template-columns:1fr;gap:0;padding:45px 0 20px;min-height:0}.xmas-copy{text-align:center;margin:0 auto}.xmas-copy>p{margin:0 auto}.xmas-buttons{justify-content:center}.xmas-tree-scene{height:390px;margin-top:-4px;transform:scale(.9)}.xmas-tree-star{top:6px}.xmas-orbit{inset:12% 1% 18%}.xmas-footer{font-size:8px}}
 @media(max-width:520px){.xmas-topbar,.xmas-footer{width:calc(100% - 36px)}.xmas-center{width:calc(100% - 36px);padding-top:35px}.xmas-edition{font-size:7px}.xmas-copy h1{font-size:clamp(48px,13vw,68px)}.xmas-copy>p{font-size:12px}.xmas-buttons{gap:9px}.xmas-enter,.xmas-audio{height:45px;padding:0 14px;font-size:10px}.xmas-tree-scene{height:340px;transform:scale(.76);transform-origin:top center;margin-bottom:-70px}.xmas-footer span:last-child{display:none}.xmas-sleigh{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.xmas-page *{animation:none!important;scroll-behavior:auto!important}.xmas-snow{display:none}}
+
+
+/* Christmas countdown detail */
+.christmas-countdown{display:inline-flex;align-items:center;gap:13px;margin-top:18px;padding:10px 13px;border:1px solid rgba(183,255,90,.22);border-radius:13px;background:linear-gradient(110deg,rgba(183,255,90,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.countdown-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(183,255,90,.13);color:#dfffaa;font-size:17px;text-shadow:0 0 14px rgba(183,255,90,.65)}
+.christmas-countdown>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.christmas-countdown strong{font:700 10px/1.2 monospace;letter-spacing:.12em;color:#efffe7}
+.christmas-countdown small{font:8px/1.3 monospace;letter-spacing:.1em;color:#aebeb0}
+.countdown-date{margin-left:8px;padding-left:13px;border-left:1px solid rgba(255,255,255,.13);font-size:22px;line-height:1;color:#b7ff5a;font-weight:800;letter-spacing:-.06em}
+.countdown-date small{display:block;margin-top:3px;text-align:center;color:#d4e6d0;font-size:8px;letter-spacing:.13em}
+@media(max-width:650px){.christmas-countdown{margin-top:15px;padding:9px 11px}.countdown-date{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.christmas-countdown{scroll-behavior:auto}}
